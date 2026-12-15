@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8153
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sewingoperationsisco8153.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8153")
+  (:iri-base "https://itonami.cloud/ns/sewing-operations-isco-8153#")
+
+  (class :sewing-operations-isco-8153/SewingRun
+    (:extends [:kotoba/Resource])
+    (:implements [:sewing-operations-isco-8153/DomainGovernedArtifact])
+    (:primary-key :sewing-operations-isco-8153/runId)
+    (:required [:sewing-operations-isco-8153/runId :sewing-operations-isco-8153/batchId :sewing-operations-isco-8153/stitchDensityMeasured :sewing-operations-isco-8153/seamDeviationMeasured :sewing-operations-isco-8153/runState :sewing-operations-isco-8153/startedAt :sewing-operations-isco-8153/completedAt :sewing-operations-isco-8153/sessionId])
+    (:invariant "Measured stitch density must fall within the registered [min, max] band AND measured seam deviation must not exceed the registered ceiling.")
+    (:meaning "governor"))
+
+  (class :sewing-operations-isco-8153/StitchDensityBand
+    (:extends [:kotoba/Resource])
+    (:implements [:sewing-operations-isco-8153/DomainGovernedArtifact])
+    (:primary-key :sewing-operations-isco-8153/bandId)
+    (:required [:sewing-operations-isco-8153/bandId :sewing-operations-isco-8153/minDensity :sewing-operations-isco-8153/maxDensity :sewing-operations-isco-8153/garmentSpecId :sewing-operations-isco-8153/isActive :sewing-operations-isco-8153/runId])
+    (:invariant "approve-needle-mechanism-operation and clear-quality-inspection-failure always require human sign-off regardless of confidence score.")
+    (:meaning "advisor"))
+
+  (class :sewing-operations-isco-8153/QualityInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:sewing-operations-isco-8153/DomainGovernedArtifact])
+    (:primary-key :sewing-operations-isco-8153/inspectionId)
+    (:required [:sewing-operations-isco-8153/inspectionId :sewing-operations-isco-8153/runId :sewing-operations-isco-8153/passed :sewing-operations-isco-8153/failureReason :sewing-operations-isco-8153/inspectedAt :sewing-operations-isco-8153/requiresHumanSignoff])
+    (:invariant "Sewing run state must follow the langgraph StateGraph order: intake → advise → govern → decide → commit/hold, with human-approval interrupt")
+    (:meaning "governor"))
+
+  (class :sewing-operations-isco-8153/NeedleMechanismOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:sewing-operations-isco-8153/DomainGovernedArtifact])
+    (:primary-key :sewing-operations-isco-8153/operationId)
+    (:required [:sewing-operations-isco-8153/operationId :sewing-operations-isco-8153/runId :sewing-operations-isco-8153/mechanismType :sewing-operations-isco-8153/proposedBy :sewing-operations-isco-8153/approvedBy :sewing-operations-isco-8153/approvalStatus :sewing-operations-isco-8153/proposedAt])
+    (:invariant "completedQuantity must never exceed quantity for any GarmentBatch.")
+    (:meaning "actor"))
+
+  (class :sewing-operations-isco-8153/GarmentBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:sewing-operations-isco-8153/DomainGovernedArtifact])
+    (:primary-key :sewing-operations-isco-8153/batchId)
+    (:required [:sewing-operations-isco-8153/batchId :sewing-operations-isco-8153/specificationId :sewing-operations-isco-8153/quantity :sewing-operations-isco-8153/completedQuantity :sewing-operations-isco-8153/runId])
+    (:invariant "An OperatorSession must have sessionEnd set when active becomes false; sessionEnd must be after sessionStart.")
+    (:meaning "actor"))
+
+  (class :sewing-operations-isco-8153/OperatorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:sewing-operations-isco-8153/DomainGovernedArtifact])
+    (:primary-key :sewing-operations-isco-8153/sessionId)
+    (:required [:sewing-operations-isco-8153/sessionId :sewing-operations-isco-8153/operatorId :sewing-operations-isco-8153/iscoCode :sewing-operations-isco-8153/sessionStart :sewing-operations-isco-8153/sessionEnd :sewing-operations-isco-8153/active])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A session record for a human sewing machine operator (ISCO-08 8153) performing or supervising work."))
+
+  (relation :sewing-operations-isco-8153/runBelongsToBatch
+    (:from :sewing-operations-isco-8153/SewingRun)
+    (:to :sewing-operations-isco-8153/GarmentBatch)
+    (:foreign-key :sewing-operations-isco-8153/runId))
+
+  (relation :sewing-operations-isco-8153/runHasDensityBand
+    (:from :sewing-operations-isco-8153/SewingRun)
+    (:to :sewing-operations-isco-8153/StitchDensityBand)
+    (:foreign-key :sewing-operations-isco-8153/runId))
+
+  (relation :sewing-operations-isco-8153/runHasInspection
+    (:from :sewing-operations-isco-8153/SewingRun)
+    (:to :sewing-operations-isco-8153/QualityInspectionRecord)
+    (:foreign-key :sewing-operations-isco-8153/runId))
+
+  (relation :sewing-operations-isco-8153/runProposedOperation
+    (:from :sewing-operations-isco-8153/SewingRun)
+    (:to :sewing-operations-isco-8153/NeedleMechanismOperation)
+    (:foreign-key :sewing-operations-isco-8153/runId))
+
+  (relation :sewing-operations-isco-8153/operatorSupervisesRun
+    (:from :sewing-operations-isco-8153/OperatorSession)
+    (:to :sewing-operations-isco-8153/SewingRun)
+    (:foreign-key :sewing-operations-isco-8153/sessionId))
+
+  (action :sewing-operations-isco-8153/approve-needle-mechanism-operation
+    (:target :sewing-operations-isco-8153/NeedleMechanismOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a proposed needle mechanism operation. Always escalates to human sign-off regardless of confidence, per Trust Controls."))
+
+  (action :sewing-operations-isco-8153/clear-quality-inspection-failure
+    (:target :sewing-operations-isco-8153/QualityInspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Clear a failed quality inspection. Always escalates to human sign-off regardless of confidence, per Trust Controls."))
+
+  (action :sewing-operations-isco-8153/commit-sewing-run
+    (:target :sewing-operations-isco-8153/SewingRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit a sewing run after all invariants (stitch-density band and seam-deviation ceiling) have been satisfied."))
+
+  (action :sewing-operations-isco-8153/hold-sewing-run
+    (:target :sewing-operations-isco-8153/SewingRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a sewing run on hold when invariants are violated or human approval is pending."))
+
+  (action :sewing-operations-isco-8153/register-stitch-density-band
+    (:target :sewing-operations-isco-8153/StitchDensityBand)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new stitch density band for a garment specification."))
+
+)
