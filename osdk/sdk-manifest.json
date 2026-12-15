@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-815-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8153",
+  "ontologySha256": "bab7054be157b617cc91220b3a9a3707ac3c5675eeb806a6889a400dde9c3959",
+  "ontologyMetadataSha256": "8d8dd9b67fba2049ff3deb527090b291a3a1c04b471cd76e24b3dd09dea2c284",
+  "sdkTreeSha256": "33e576f194392c74f5d46d94a11af7025ec48a66b8ca687acf7ccb424d668cfa",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "98615b4a2abfc0a62f163f51f1b2c695ea03e6f083687b2b3652e7a939d31565"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0ba22789f6552ef40218f74f46794858b6d0a84068652692c2e36d691b9b2a43"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "507a006103c0035414773d9f459de43325355c54509441fb3c8c77c0e2ab41d7"
+    },
+    {
+      "path": "sdk/ontology/actions/approveNeedleMechanismOperation.ts",
+      "sha256": "a6c025a77730dab1454594b5d319385d12dd90ce3fcf45668f0c6cf99e0ae2dc"
+    },
+    {
+      "path": "sdk/ontology/actions/clearQualityInspectionFailure.ts",
+      "sha256": "a6d429b356116001e74ffc38df3f8ac5e8528f6aee9220458ab5d233236c525a"
+    },
+    {
+      "path": "sdk/ontology/actions/commitSewingRun.ts",
+      "sha256": "20c8d1c2653d262a3ce6a85e8f0101cb5f56cb04f8be3bff7263b2b6eb4b8092"
+    },
+    {
+      "path": "sdk/ontology/actions/holdSewingRun.ts",
+      "sha256": "63c911c123c51e4880127327eb2d50f893a69b39270d3d82916aa5647cb7da46"
+    },
+    {
+      "path": "sdk/ontology/actions/registerStitchDensityBand.ts",
+      "sha256": "96522d06c11f6a89863125ae10b1e73619753bf16b1ec2010d12241a64831caf"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e863f0ba38452a03883c303aaaa574f8d972d5a2f439a5fa81b9a4c4ccb6cb01"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "126dfecc8055d80e71ea0cfe7afdcf8b16270983d858e35f5736cdbc8254d9ad"
+    },
+    {
+      "path": "sdk/ontology/objects/GarmentBatch.ts",
+      "sha256": "9c5d142d770f63029e1253548ee0f23ae344d018f5b7633fb9a6db025fa8daed"
+    },
+    {
+      "path": "sdk/ontology/objects/NeedleMechanismOperation.ts",
+      "sha256": "22fd26da39a207e989171ffa705bc099909e46b0bbaaa7d45cbfcd8d17d14f6f"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorSession.ts",
+      "sha256": "e872420440f1d36afe57d96b671e9e9c8018c15271a563a0d32c90d8274efe2a"
+    },
+    {
+      "path": "sdk/ontology/objects/QualityInspectionRecord.ts",
+      "sha256": "ade045f7c33106d99a051d450c69a0b5b38c4c89f923b1b2d81a36310e5f22df"
+    },
+    {
+      "path": "sdk/ontology/objects/SewingRun.ts",
+      "sha256": "36fab7193d1b58af9cdaabdbe4b6a8664d2d9fc2e87166c0fa1383c0837cf31e"
+    },
+    {
+      "path": "sdk/ontology/objects/StitchDensityBand.ts",
+      "sha256": "9e98e9e7bdeab295f949f95a7e39c855433948359b511dc0c662b17fde34b99d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
