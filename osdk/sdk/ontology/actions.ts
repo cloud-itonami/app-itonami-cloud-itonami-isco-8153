@@ -1,5 +1,3 @@
-export { approveNeedleMechanismOperation } from './actions/approveNeedleMechanismOperation.js';
-export { clearQualityInspectionFailure } from './actions/clearQualityInspectionFailure.js';
-export { commitSewingRun } from './actions/commitSewingRun.js';
-export { holdSewingRun } from './actions/holdSewingRun.js';
-export { registerStitchDensityBand } from './actions/registerStitchDensityBand.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

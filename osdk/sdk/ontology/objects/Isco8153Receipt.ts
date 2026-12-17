@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SewingRun } from './SewingRun.js';
+import type { Isco8153SchemeEntry } from './Isco8153SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityInspectionRecord {
+export namespace Isco8153Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'failureReason'
     | 'governanceStatus'
-    | 'inspectedAt'
-    | 'inspectionId'
-    | 'passed'
-    | 'requiresHumanSignoff'
-    | 'runId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly run: $SingleLinkAccessor<SewingRun>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8153SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,45 +64,45 @@ export namespace QualityInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'ReceiptId'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanSignoff'
+     *   display name: 'RootCid'
      */
-    readonly requiresHumanSignoff: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace QualityInspectionRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityInspectionRecord, QualityInspectionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8153Receipt, Isco8153Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspectionRecord.Props = keyof QualityInspectionRecord.Props,
-  > = $Osdk.Instance<QualityInspectionRecord, OPTIONS, K>;
+    K extends keyof Isco8153Receipt.Props = keyof Isco8153Receipt.Props,
+  > = $Osdk.Instance<Isco8153Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspectionRecord.Props = keyof QualityInspectionRecord.Props,
+    K extends keyof Isco8153Receipt.Props = keyof Isco8153Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityInspectionRecord extends $ObjectTypeDefinition {
+export interface Isco8153Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityInspectionRecord';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isco8153Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityInspectionRecord.ObjectSet;
-    props: QualityInspectionRecord.Props;
-    linksType: QualityInspectionRecord.Links;
-    strictProps: QualityInspectionRecord.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'QualityInspectionRecord';
-    description: 'Record of a quality inspection pass or failure on a sewing run.';
-    displayName: 'Quality Inspection Record';
+    objectSet: Isco8153Receipt.ObjectSet;
+    props: Isco8153Receipt.Props;
+    linksType: Isco8153Receipt.Links;
+    strictProps: Isco8153Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8153Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8153.';
+    displayName: 'ISCO-8153 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      run: $ObjectMetadata.Link<SewingRun, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8153SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,45 +199,45 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'ReceiptId'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'RepositoryAnchorId'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanSignoff'
+       *   display name: 'RootCid'
        */
-      requiresHumanSignoff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'SchemeEntryId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface QualityInspectionRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityInspectionRecord';
+    rid: 'ri.Isco8153Receipt';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityInspectionRecord = {
+export const Isco8153Receipt = {
   type: 'object',
-  apiName: 'QualityInspectionRecord',
+  apiName: 'Isco8153Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityInspectionRecord',
+    rid: 'ri.Isco8153Receipt',
   },
-} satisfies QualityInspectionRecord & { internalDoNotUseMetadata: { rid: string } } as QualityInspectionRecord;
+} satisfies Isco8153Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8153Receipt;

@@ -1,11 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GarmentBatch } from './GarmentBatch.js';
-import type { StitchDensityBand } from './StitchDensityBand.js';
-import type { QualityInspectionRecord } from './QualityInspectionRecord.js';
-import type { NeedleMechanismOperation } from './NeedleMechanismOperation.js';
-import type { OperatorSession } from './OperatorSession.js';
+import type { Isco8153ConceptNode } from './Isco8153ConceptNode.js';
+import type { Isco8153Receipt } from './Isco8153Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,44 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SewingRun {
+export namespace Isco8153SchemeEntry {
   export type PropertyKeys =
-    | 'batchId'
-    | 'completedAt'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'runId'
-    | 'runState'
-    | 'seamDeviationMeasured'
-    | 'sessionId'
-    | 'startedAt'
-    | 'stitchDensityMeasured'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedBands: StitchDensityBand.ObjectSet;
-    readonly inspections: QualityInspectionRecord.ObjectSet;
-    readonly proposedOperations: NeedleMechanismOperation.ObjectSet;
-    readonly runs: GarmentBatch.ObjectSet;
-    readonly session: $SingleLinkAccessor<OperatorSession>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco8153ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco8153Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,39 +88,33 @@ export namespace SewingRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunState'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runState: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeamDeviationMeasured'
+     *   display name: 'RevisionLabel'
      */
-    readonly seamDeviationMeasured: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'SchemeCode'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StitchDensityMeasured'
-     */
-    readonly stitchDensityMeasured: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -132,35 +130,35 @@ export namespace SewingRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SewingRun, SewingRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8153SchemeEntry, Isco8153SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SewingRun.Props = keyof SewingRun.Props,
-  > = $Osdk.Instance<SewingRun, OPTIONS, K>;
+    K extends keyof Isco8153SchemeEntry.Props = keyof Isco8153SchemeEntry.Props,
+  > = $Osdk.Instance<Isco8153SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SewingRun.Props = keyof SewingRun.Props,
+    K extends keyof Isco8153SchemeEntry.Props = keyof Isco8153SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SewingRun extends $ObjectTypeDefinition {
+export interface Isco8153SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SewingRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco8153SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SewingRun.ObjectSet;
-    props: SewingRun.Props;
-    linksType: SewingRun.Links;
-    strictProps: SewingRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'SewingRun';
-    description: 'A single execution of a sewing operation on a garment batch, tracked from intake through commit or hold.';
-    displayName: 'Sewing Run';
+    objectSet: Isco8153SchemeEntry.ObjectSet;
+    props: Isco8153SchemeEntry.Props;
+    linksType: Isco8153SchemeEntry.Links;
+    strictProps: Isco8153SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco8153SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-8153).';
+    displayName: 'ISCO-8153 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -168,34 +166,39 @@ export interface SewingRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedBands: $ObjectMetadata.Link<StitchDensityBand, true>;
-      inspections: $ObjectMetadata.Link<QualityInspectionRecord, true>;
-      proposedOperations: $ObjectMetadata.Link<NeedleMechanismOperation, true>;
-      runs: $ObjectMetadata.Link<GarmentBatch, true>;
-      session: $ObjectMetadata.Link<OperatorSession, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco8153ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco8153Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalParentScheme'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,39 +226,33 @@ export interface SewingRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'OntologyVerificationState'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunState'
+       *   display name: 'RepositoryAnchorId'
        */
-      runState: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeamDeviationMeasured'
+       *   display name: 'RevisionLabel'
        */
-      seamDeviationMeasured: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'SchemeCode'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StitchDensityMeasured'
-       */
-      stitchDensityMeasured: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -269,21 +266,21 @@ export interface SewingRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SewingRun';
+    rid: 'ri.Isco8153SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SewingRun = {
+export const Isco8153SchemeEntry = {
   type: 'object',
-  apiName: 'SewingRun',
+  apiName: 'Isco8153SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SewingRun',
+    rid: 'ri.Isco8153SchemeEntry',
   },
-} satisfies SewingRun & { internalDoNotUseMetadata: { rid: string } } as SewingRun;
+} satisfies Isco8153SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco8153SchemeEntry;
