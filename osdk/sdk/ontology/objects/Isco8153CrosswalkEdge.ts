@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SewingRun } from './SewingRun.js';
+import type { Isco8153ConceptNode } from './Isco8153ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,43 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GarmentBatch {
+export namespace Isco8153CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
-    | 'completedQuantity'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'quantity'
-    | 'runId'
-    | 'specificationId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batch: $SingleLinkAccessor<SewingRun>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8153ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedQuantity'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedQuantity: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -73,21 +82,33 @@ export namespace GarmentBatch {
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'MappingRelation'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecificationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly specificationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace GarmentBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GarmentBatch, GarmentBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8153CrosswalkEdge, Isco8153CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GarmentBatch.Props = keyof GarmentBatch.Props,
-  > = $Osdk.Instance<GarmentBatch, OPTIONS, K>;
+    K extends keyof Isco8153CrosswalkEdge.Props = keyof Isco8153CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8153CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GarmentBatch.Props = keyof GarmentBatch.Props,
+    K extends keyof Isco8153CrosswalkEdge.Props = keyof Isco8153CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GarmentBatch extends $ObjectTypeDefinition {
+export interface Isco8153CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GarmentBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isco8153CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GarmentBatch.ObjectSet;
-    props: GarmentBatch.Props;
-    linksType: GarmentBatch.Links;
-    strictProps: GarmentBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'GarmentBatch';
-    description: 'A batch of garments undergoing sewing operations under a shared specification.';
-    displayName: 'Garment Batch';
+    objectSet: Isco8153CrosswalkEdge.ObjectSet;
+    props: Isco8153CrosswalkEdge.Props;
+    linksType: Isco8153CrosswalkEdge.Links;
+    strictProps: Isco8153CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8153CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8153 concepts to external registries.';
+    displayName: 'ISCO-8153 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,36 +160,42 @@ export interface GarmentBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batch: $ObjectMetadata.Link<SewingRun, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8153ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedQuantity'
+       *   display name: 'ConceptNodeId'
        */
-      completedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +217,33 @@ export interface GarmentBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'MappingRelation'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'OntologyVerificationState'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecificationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      specificationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface GarmentBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GarmentBatch';
+    rid: 'ri.Isco8153CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GarmentBatch = {
+export const Isco8153CrosswalkEdge = {
   type: 'object',
-  apiName: 'GarmentBatch',
+  apiName: 'Isco8153CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GarmentBatch',
+    rid: 'ri.Isco8153CrosswalkEdge',
   },
-} satisfies GarmentBatch & { internalDoNotUseMetadata: { rid: string } } as GarmentBatch;
+} satisfies Isco8153CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8153CrosswalkEdge;

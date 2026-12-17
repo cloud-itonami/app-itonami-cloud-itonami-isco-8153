@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SewingRun } from './SewingRun.js';
+import type { Isco8153SchemeEntry } from './Isco8153SchemeEntry.js';
+import type { Isco8153CrosswalkEdge } from './Isco8153CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NeedleMechanismOperation {
+export namespace Isco8153ConceptNode {
   export type PropertyKeys =
-    | 'approvalStatus'
-    | 'approvedBy'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mechanismType'
-    | 'operationId'
-    | 'proposedAt'
-    | 'proposedBy'
-    | 'runId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly run: $SingleLinkAccessor<SewingRun>;
+    readonly crosswalkEdges: Isco8153CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8153SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalStatus'
+     *   display name: 'CanonicalLabel'
      */
-    readonly approvalStatus: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedBy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedBy: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace NeedleMechanismOperation {
     /**
      *   property status: active
      *
-     *   display name: 'MechanismType'
+     *   display name: 'HierarchyDepth'
      */
-    readonly mechanismType: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedBy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedBy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace NeedleMechanismOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NeedleMechanismOperation, NeedleMechanismOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8153ConceptNode, Isco8153ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NeedleMechanismOperation.Props = keyof NeedleMechanismOperation.Props,
-  > = $Osdk.Instance<NeedleMechanismOperation, OPTIONS, K>;
+    K extends keyof Isco8153ConceptNode.Props = keyof Isco8153ConceptNode.Props,
+  > = $Osdk.Instance<Isco8153ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NeedleMechanismOperation.Props = keyof NeedleMechanismOperation.Props,
+    K extends keyof Isco8153ConceptNode.Props = keyof Isco8153ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NeedleMechanismOperation extends $ObjectTypeDefinition {
+export interface Isco8153ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NeedleMechanismOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isco8153ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NeedleMechanismOperation.ObjectSet;
-    props: NeedleMechanismOperation.Props;
-    linksType: NeedleMechanismOperation.Links;
-    strictProps: NeedleMechanismOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'NeedleMechanismOperation';
-    description: 'A proposed robotic needle-mechanism action gated by the sewing operations governor.';
-    displayName: 'Needle Mechanism Operation';
+    objectSet: Isco8153ConceptNode.ObjectSet;
+    props: Isco8153ConceptNode.Props;
+    linksType: Isco8153ConceptNode.Links;
+    strictProps: Isco8153ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco8153ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-8153 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface NeedleMechanismOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      run: $ObjectMetadata.Link<SewingRun, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco8153CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8153SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalStatus'
+       *   display name: 'CanonicalLabel'
        */
-      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedBy'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface NeedleMechanismOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MechanismType'
+       *   display name: 'HierarchyDepth'
        */
-      mechanismType: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'ParentConceptCode'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedBy'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'SchemeEntryId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface NeedleMechanismOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.NeedleMechanismOperation';
+    rid: 'ri.Isco8153ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NeedleMechanismOperation = {
+export const Isco8153ConceptNode = {
   type: 'object',
-  apiName: 'NeedleMechanismOperation',
+  apiName: 'Isco8153ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NeedleMechanismOperation',
+    rid: 'ri.Isco8153ConceptNode',
   },
-} satisfies NeedleMechanismOperation & { internalDoNotUseMetadata: { rid: string } } as NeedleMechanismOperation;
+} satisfies Isco8153ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco8153ConceptNode;
